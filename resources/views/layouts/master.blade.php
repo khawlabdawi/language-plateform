@@ -14,53 +14,81 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        * {
-            font-family: 'Cairo', sans-serif;
-        }
-        body {
-            background-color: #f5f7fb;
-        }
-        .navbar {
-            background-color: #2c3e50;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .navbar-brand, .nav-link {
-            color: white !important;
-        }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .btn-primary {
-            background-color: #3498db;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 20px;
-        }
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        .course-price {
-            font-size: 24px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        .alert-success {
-            background-color: #d4edda;
-            border-radius: 10px;
-        }
-        footer {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px 0;
-            margin-top: 50px;
-        }
-    </style>
+:root {
+    --primary: #070D82;
+    --secondary: #A6C5D7;
+    --background: #F6F7FF;
+}
+
+* {
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--background);
+}
+
+/* NAVBAR MODERN */
+.navbar {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #eee;
+}
+
+.navbar-brand {
+    color: var(--primary) !important;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: #333 !important;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* CARDS MODERN */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* ALERTS */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+/* FOOTER CLEAN */
+footer {
+    background: white;
+    color: #333;
+    border-top: 1px solid #eee;
+    margin-top: 60px;
+}
+footer a {
+    color: var(--primary);
+}
+</style>
     
     @stack('styles')
 </head>

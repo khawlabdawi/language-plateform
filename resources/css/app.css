@@ -1,11 +1,172 @@
-@import 'tailwindcss';
+/* =========================
+   VARIABLES
+========================= */
+:root{
+    --main:#070D82;
+    --light:#A6C5D7;
+    --bg:#F6F7FF;
+    --text:#1f1f1f;
+    --white:#ffffff;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* =========================
+   BASE STYLES
+========================= */
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+h1,h2,h3,h4,h5{
+    font-weight: 700;
+}
+
+a{
+    text-decoration: none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero{
+    background: linear-gradient(135deg, var(--main), var(--light));
+    color: var(--white);
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.hero h1{
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p{
+    opacity: 0.9;
+    font-size: 18px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.cta-btn{
+    background: var(--white);
+    color: var(--main);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   TRUST SECTION
+========================= */
+.trust-circle{
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--main), var(--light));
+    color: var(--white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    margin: -60px auto 40px auto;
+
+    box-shadow: 0 10px 30px rgba(7, 13, 130, 0.3);
+    transition: all 0.3s ease;
+}
+
+.trust-circle:hover{
+    transform: scale(1.05);
+}
+
+/* =========================
+   FEATURES
+========================= */
+.feature{
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.feature i{
+    font-size: 40px;
+    color: var(--main);
+    margin-bottom: 15px;
+}
+
+.feature p{
+    opacity: 0.8;
+}
+
+/* =========================
+   COURSES
+========================= */
+.course-card{
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: var(--white);
+}
+
+.course-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.course-card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* =========================
+   CTA SECTION
+========================= */
+.cta-section{
+    background: var(--main);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 20px;
+    border-radius: 20px;
+}
+
+.cta-section p{
+    opacity: 0.9;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    background: var(--main);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px){
+    .hero h1{
+        font-size: 32px;
+    }
+
+    .trust-circle{
+        width: 200px;
+        height: 200px;
+    }
 }

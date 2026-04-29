@@ -1,183 +1,886 @@
-@extends('layouts.master')
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>إتقان الإنجليزية | عد تنازلي جذاب بنفس ألوان الفوتر</title>
 
-@section('title', __('messages.welcome_title'))
-
-@section('content')
-<!-- Hero Section -->
-<section class="hero-section text-center py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 0 0 30px 30px;">
-    <div class="container">
-        <h1 class="display-3 fw-bold mb-3">{{ __('messages.hero_title') }}</h1>
-        <p class="lead mb-4">{{ __('messages.hero_description') }}</p>
-        <a href="{{ route('courses.index') }}" class="btn btn-light btn-lg">
-            <i class="fas fa-play"></i> {{ __('messages.start_journey') }}
-        </a>
-    </div>
-</section>
-
-<!-- المميزات -->
-<section class="features mb-5">
-    <div class="container">
-        <div class="row text-center g-4">
-            <div class="col-md-3">
-                <div class="feature-card p-4">
-                    <i class="fas fa-video fa-3x text-primary mb-3"></i>
-                    <h5>{{ __('messages.feature_recorded') }}</h5>
-                    <p class="text-muted">{{ __('messages.feature_recorded_desc') }}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="feature-card p-4">
-                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
-                    <h5>{{ __('messages.feature_level') }}</h5>
-                    <p class="text-muted">{{ __('messages.feature_level_desc') }}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="feature-card p-4">
-                    <i class="fas fa-certificate fa-3x text-warning mb-3"></i>
-                    <h5>{{ __('messages.feature_certificate') }}</h5>
-                    <p class="text-muted">{{ __('messages.feature_certificate_desc') }}</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="feature-card p-4">
-                    <i class="fas fa-envelope fa-3x text-info mb-3"></i>
-                    <h5>{{ __('messages.feature_daily_word') }}</h5>
-                    <p class="text-muted">{{ __('messages.feature_daily_word_desc') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- أحدث الكورسات -->
-<section class="latest-courses mb-5">
-    <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">{{ __('messages.latest_courses') }}</h2>
-            <p class="text-muted">{{ __('messages.latest_courses_desc') }}</p>
-        </div>
-        
-        <div class="row">
-            @forelse($latestCourses as $course)
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        @if($course->image)
-                            <img src="{{ asset('storage/' . $course->image) }}" class="card-img-top" alt="{{ LaravelLocalization::getCurrentLocale() == 'ar' ? $course->title_ar : $course->title_en }}" style="height: 200px; object-fit: cover;">
-                        @else
-                            <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
-                                <i class="fas fa-book fa-4x text-white"></i>
-                            </div>
-                        @endif
-                        
-                        <div class="card-body">
-                            <h5 class="card-title">{{ LaravelLocalization::getCurrentLocale() == 'ar' ? $course->title_ar : $course->title_en }}</h5>
-                            <p class="card-text text-muted">{{ Str::limit(LaravelLocalization::getCurrentLocale() == 'ar' ? $course->description_ar : $course->description_en, 80) }}</p>
-                            
-                            @if($course->level)
-                                <span class="badge bg-info mb-2">
-                                    <i class="fas fa-chart-line"></i> {{ LaravelLocalization::getCurrentLocale() == 'ar' ? $course->level->name_ar : $course->level->name_en }}
-                                </span>
-                            @endif
-                            
-                            <div class="course-price mt-2">
-                                @if($course->price > 0)
-                                    <span class="fw-bold text-primary">{{ number_format($course->price, 2) }} $</span>
-                                @else
-                                    <span class="fw-bold text-success">{{ __('messages.free') }}</span>
-                                @endif
-                            </div>
-                        </div>
-                        
-                        <div class="card-footer bg-transparent border-0 pb-3">
-                            <a href="{{ route('courses.show', $course->id) }}" class="btn btn-outline-primary w-100">
-                                <i class="fas fa-eye"></i> {{ __('messages.course_details') }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <div class="col-12">
-                    <div class="alert alert-info text-center">
-                        <i class="fas fa-info-circle"></i> {{ __('messages.no_courses') }}
-                    </div>
-                </div>
-            @endforelse
-        </div>
-        
-        <div class="text-center mt-3">
-            <a href="{{ route('courses.index') }}" class="btn btn-primary btn-lg">
-                <i class="fas fa-th-list"></i> {{ __('messages.all_courses') }}
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- المستويات -->
-<section class="levels bg-light py-5 mb-5" style="border-radius: 20px;">
-    <div class="container">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">{{ __('messages.levels_title') }}</h2>
-            <p class="text-muted">{{ __('messages.levels_desc') }}</p>
-        </div>
-        
-        <div class="row g-3 text-center">
-            @foreach($levels as $level)
-                <div class="col-md-2 col-6">
-                    <div class="level-card p-3 bg-white rounded shadow-sm">
-                        <i class="fas fa-chart-line fa-2x text-primary mb-2"></i>
-                        <h6>{{ LaravelLocalization::getCurrentLocale() == 'ar' ? $level->name_ar : $level->name_en }}</h6>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- إحصائيات سريعة -->
-<section class="stats mb-5">
-    <div class="container">
-        <div class="row text-center g-4">
-            <div class="col-md-4">
-                <div class="stat-card p-4 bg-primary text-white rounded">
-                    <i class="fas fa-book fa-3x mb-2"></i>
-                    <h2 class="fw-bold">{{ $stats['courses_count'] }}</h2>
-                    <p>{{ __('messages.stat_courses') }}</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="stat-card p-4 bg-success text-white rounded">
-                    <i class="fas fa-users fa-3x mb-2"></i>
-                    <h2 class="fw-bold">{{ $stats['students_count'] }}</h2>
-                    <p>{{ __('messages.stat_students') }}</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="stat-card p-4 bg-warning text-white rounded">
-                    <i class="fas fa-certificate fa-3x mb-2"></i>
-                    <h2 class="fw-bold">{{ $stats['certificates_count'] }}</h2>
-                    <p>{{ __('messages.stat_certificates') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Bootstrap 5 + Font Awesome + Google Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-    .feature-card, .level-card {
-        transition: transform 0.3s ease;
+:root {
+    --main: #070D82;
+    --light: #A6C5D7;
+    --bg: #A6C5D7;
+    --main-dark: #050a5c;
+    --yellow: #FFC107;
+    --glow: rgba(7,13,130,0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: #1e293b;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* ========== مؤشر التمرير (Scroll Progress Bar) ========== */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--main));
+    z-index: 2000;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 6px var(--yellow);
+}
+
+*:focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* ========== خلفية متحركة (جزيئات) ========== */
+.particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+    box-shadow: 0 0 4px currentColor;
+}
+@keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========== زر العودة للأعلى ========== */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--main);
+    color: white;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1050;
+    box-shadow: 0 4px 15px rgba(7,13,130,0.4);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.scroll-top-btn:hover {
+    background: var(--main-dark);
+    transform: scale(1.08);
+}
+.scroll-top-btn i {
+    font-size: 1.4rem;
+    animation: bounceUp 1.5s infinite;
+}
+@keyframes bounceUp {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+}
+
+/* ========== النافبار ========== */
+.creative-nav {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 80px;
+    box-shadow: 0 8px 32px rgba(7,13,130,0.08), 0 0 0 1px rgba(166,197,215,0.3);
+    z-index: 1050;
+    padding: 0.4rem 1.2rem;
+}
+.creative-nav .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.nav-brand { display: none; }
+.nav-links {
+    display: flex;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.nav-links li a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #1e2a47;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nav-links li a i { font-size: 0.9rem; color: var(--main); }
+.nav-links li a:hover {
+    background: rgba(7,13,130,0.08);
+    color: var(--main);
+    transform: translateY(-2px);
+}
+.nav-actions {
+    display: flex;
+    gap: 15px;
+}
+.btn-glow {
+    background: var(--main);
+    color: white;
+    border-radius: 40px;
+    padding: 8px 22px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: 0.25s;
+    box-shadow: 0 4px 10px rgba(7,13,130,0.3);
+    border: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+}
+.btn-glow:hover {
+    background: var(--main-dark);
+    transform: scale(1.02);
+}
+.btn-glow::after, .btn-outline-glass::after, .cta-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%,-50%);
+    transition: width 0.4s, height 0.4s;
+    pointer-events: none;
+}
+.btn-glow:active::after, .btn-outline-glass:active::after, .cta-btn:active::after {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    transition: 0s;
+}
+.btn-outline-glass {
+    background: transparent;
+    border: 1.5px solid var(--main);
+    color: var(--main);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.btn-outline-glass:hover {
+    background: var(--main);
+    color: white;
+}
+.navbar-toggler-custom {
+    background: transparent;
+    border: none;
+    font-size: 1.7rem;
+    color: var(--main);
+    cursor: pointer;
+    display: none;
+}
+@media (max-width: 992px) {
+    .creative-nav { width: 95%; top: 15px; padding: 0.4rem 1rem; }
+    .navbar-toggler-custom { display: block; }
+    .nav-links {
+        position: fixed;
+        top: 85px;
+        left: 5%;
+        right: 5%;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        border-radius: 30px;
+        padding: 20px;
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: 0.3s;
+        z-index: 1040;
+        border: 1px solid rgba(7,13,130,0.2);
     }
-    .feature-card:hover, .level-card:hover {
-        transform: translateY(-5px);
-    }
-    .stat-card {
-        transition: transform 0.3s ease;
-    }
-    .stat-card:hover {
-        transform: scale(1.05);
-    }
-    .hero-section {
-        margin-top: -20px;
-    }
+    .nav-links.show { transform: translateY(0); opacity: 1; }
+}
+
+/* ========== اللوغو المستقل ========== */
+.logo-independent {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    transition: all 0.3s ease;
+}
+.logo-independent img {
+    height: 130px;
+    width: auto;
+    filter: drop-shadow(0 0 12px rgba(7,13,130,0.7)) drop-shadow(0 0 8px rgba(166,197,215,0.8));
+    transition: all 0.3s ease;
+    border-radius: 20px;
+}
+.logo-independent:hover { transform: scale(1.05); }
+.logo-independent:hover img { filter: drop-shadow(0 0 22px rgba(7,13,130,0.9)) drop-shadow(0 0 12px var(--light)); }
+@media (max-width: 992px) { .logo-independent img { height: 90px; } }
+
+/* ========== الهيرو ========== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 160px 20px 130px;
+    text-align: center;
+    border-radius: 0 0 48px 48px;
+    z-index: 2;
+}
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--main), var(--light));
+    background-size: 200% 200%;
+    animation: gradientFlow 10s ease infinite alternate;
+    z-index: -1;
+}
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; background: linear-gradient(135deg, var(--main), var(--light)); }
+    50% { background-position: 100% 50%; background: linear-gradient(135deg, var(--light), var(--main)); }
+    100% { background-position: 0% 50%; background: linear-gradient(135deg, var(--main), var(--light)); }
+}
+.hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+.hero-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticleHero 8s infinite linear;
+}
+@keyframes floatParticleHero {
+    0% { transform: translateY(20vh) scale(0.5); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-20vh) translateX(40px) scale(1.2); opacity: 0; }
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+.hero h1 { font-weight: 800; font-size: 3.6rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.3rem; opacity: 0.95; }
+.cta-btn {
+    background: white;
+    color: var(--main);
+    border-radius: 60px;
+    padding: 12px 34px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 25px;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.cta-btn:hover { transform: scale(1.02); background: #f8f9fa; }
+
+/* ========== بطاقة الإحصائيات ========== */
+.trust-card {
+    background: white;
+    border-radius: 60px;
+    padding: 18px 35px;
+    max-width: 620px;
+    margin: -50px auto 0;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(7,13,130,0.2), 0 0 0 1px rgba(166,197,215,0.3);
+    animation: softPulse 3s infinite;
+    z-index: 3;
+}
+@keyframes softPulse {
+    0% { box-shadow: 0 0 8px rgba(7,13,130,0.2); }
+    50% { box-shadow: 0 0 22px rgba(7,13,130,0.4), 0 0 6px var(--light); }
+    100% { box-shadow: 0 0 8px rgba(7,13,130,0.2); }
+}
+.trust-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.stat-item { display: flex; align-items: center; gap: 12px; }
+.stat-icon {
+    background: var(--bg);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--main);
+    font-size: 1.5rem;
+}
+.stat-number { font-size: 1.6rem; font-weight: 800; color: var(--main); }
+
+.section-with-bg {
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center 40%;
+    padding: 60px 0;
+    z-index: 2;
+}
+.section-with-bg::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(246,247,255,0.88);
+    pointer-events: none;
+    z-index: 1;
+}
+.section-with-bg .container { position: relative; z-index: 2; }
+
+/* ========== بطاقات الميزات والكورسات ========== */
+.feature-card, .course-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 28px;
+    padding: 1.8rem;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    backdrop-filter: blur(2px);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(166,197,215,0.6);
+}
+.feature-card:hover, .course-card:hover {
+    border: 3px solid var(--main);
+    transform: translateY(-12px) scale(1.02);
+    background: white;
+}
+.course-card:hover {
+    transform: rotateX(3deg) rotateY(-3deg) translateY(-8px);
+}
+.feature-card:hover .feature-icon, .course-card:hover i:first-of-type {
+    animation: gentlePulse 0.6s ease;
+}
+@keyframes gentlePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); text-shadow: 0 0 8px var(--main); }
+    100% { transform: scale(1); }
+}
+.feature-card, .course-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s forwards;
+}
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.course-card:nth-child(1) { animation-delay: 0.4s; }
+.course-card:nth-child(2) { animation-delay: 0.5s; }
+.course-card:nth-child(3) { animation-delay: 0.6s; }
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== قسم العد التنازلي (النسخة المحسّنة) ========== */
+.countdown-section {
+    background: linear-gradient(135deg, var(--main), var(--light));
+    border-radius: 55px;
+    padding: 2rem 2rem 2rem 2rem;
+    margin: 40px auto;
+    max-width: 900px;
+    text-align: center;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(2px);
+}
+/* تأثير توهج عند التمرير */
+.countdown-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 45px rgba(7,13,130,0.4), 0 0 0 2px rgba(255,255,255,0.2);
+}
+/* إضافة شريط لامع متحرك في الخلفية */
+.countdown-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+}
+.countdown-section:hover::before {
+    opacity: 1;
+}
+.countdown-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.countdown-title i {
+    font-size: 2.2rem;
+    animation: bounceIcon 2s infinite;
+}
+@keyframes bounceIcon {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-5px);}
+}
+.countdown-box {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+.countdown-item {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 15px 24px;
+    min-width: 100px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+}
+.countdown-item:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.countdown-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.countdown-label {
+    font-size: 0.9rem;
+    opacity: 0.95;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+.countdown-note {
+    margin-top: 1.2rem;
+    color: rgba(255,255,255,0.95);
+    font-size: 1rem;
+    background: rgba(0,0,0,0.15);
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+}
+.countdown-note i {
+    margin-left: 6px;
+}
+@media (max-width: 768px) {
+    .countdown-section { padding: 1.5rem; max-width: 95%; }
+    .countdown-box { gap: 12px; }
+    .countdown-item { min-width: 70px; padding: 10px 12px; }
+    .countdown-number { font-size: 2rem; }
+    .countdown-title { font-size: 1.3rem; }
+}
+
+/* ========== الفوتر ========== */
+.footer-modern {
+    background: linear-gradient(135deg, var(--main), var(--light));
+    color: white;
+    padding-top: 3rem;
+    border-radius: 40px 40px 0 0;
+    margin-top: 60px;
+}
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+.footer-logo .logo-icon-small {
+    background: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--main);
+    font-size: 1.6rem;
+}
+.footer-logo h4 {
+    font-weight: 800;
+    font-size: 1.7rem;
+    background: linear-gradient(135deg, #fff, var(--light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.footer-desc { font-size: 0.9rem; opacity: 0.9; }
+.footer-links h6, .footer-newsletter h6 {
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    position: relative;
+    display: inline-block;
+}
+.footer-links h6:after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 35px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin-bottom: 0.6rem; }
+.footer-links ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.footer-links ul li a:hover { color: #f0f0f0; transform: translateX(-4px); }
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+.social-icons a {
+    background: rgba(255,255,255,0.2);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: 0.2s;
+}
+.social-icons a:hover {
+    background: white;
+    color: var(--main);
+    transform: translateY(-3px);
+}
+.newsletter-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 1rem;
+}
+.newsletter-form input {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 18px;
+    color: white;
+    width: 70%;
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.7); }
+.newsletter-form button {
+    background: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0 18px;
+    color: var(--main);
+    font-weight: 700;
+    transition: 0.2s;
+}
+.newsletter-form button:hover { background: #f0f0f0; transform: scale(0.98); }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 2rem;
+    padding: 1.2rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.9);
+}
 </style>
-@endsection
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="particles-bg" id="particlesBg"></div>
+
+<a href="{{ url('/') }}" class="logo-independent" aria-label="الرئيسية - شعار المنصة">
+    <img src="{{ asset('images/logo.png') }}" alt="شعار المنصة" loading="lazy">
+</a>
+
+<nav class="creative-nav" aria-label="القائمة الرئيسية">
+    <div class="container-fluid">
+        <a class="nav-brand" style="display: none;"></a>
+        <button class="navbar-toggler-custom" id="navToggler" aria-label="فتح القائمة"><i class="fas fa-bars-staggered"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="#features"><i class="fas fa-star"></i> المميزات</a></li>
+            <li><a href="#courses"><i class="fas fa-book"></i> الدورات</a></li>
+            <li><a href="#contact"><i class="fas fa-headset"></i> الدعم</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="btn-outline-glass" aria-label="تسجيل الدخول"><i class="fas fa-user"></i> دخول</a>
+            <a href="#" class="btn-glow" aria-label="إنشاء حساب جديد"><i class="fas fa-graduation-cap"></i> ابدأ مجاناً</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="container hero-content">
+        <h1> know vantage <h1>
+        <p>دروس تفاعلية، مسارات ذكية، ومجتمع داعم</p>
+        <a href="#" class="cta-btn" aria-label="اكتشف الدورات">استكشف الآن <i class="fas fa-arrow-left me-1"></i></a>
+    </div>
+</section>
+
+<div style="display: flex; justify-content: center; margin-top: -45px;">
+    <div class="trust-card">
+        <div class="trust-stats">
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-text"><div class="stat-number">1200+</div><div class="stat-label">طلاب نشطين</div></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-layer-group"></i></div><div class="stat-text"><div class="stat-number">50+</div><div class="stat-label">دورة متكاملة</div></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-chart-simple"></i></div><div class="stat-text"><div class="stat-number">98+</div><div class="stat-label">معدل نجاح</div></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section-with-bg" id="features">
+    <div class="container py-5">
+        <div class="text-center mb-4"><h2 style="color:var(--main-dark); font-weight:800;">لماذا تختارنا؟</h2></div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-play-circle fa-3x" style="color:var(--main);"></i><h5 class="mt-3">فيديوهات تفاعلية</h5><p>دروس مشوقة مع تمارين فورية</p></div></div>
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-chart-line fa-3x" style="color:var(--main);"></i><h5 class="mt-3">تحليل أداء فوري</h5><p>تقارير دقيقة لتقدمك</p></div></div>
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-certificate fa-3x" style="color:var(--main);"></i><h5 class="mt-3">شهادات معترف بها</h5><p>أضفها إلى سيرتك الذاتية</p></div></div>
+        </div>
+    </div>
+</div>
+
+<div class="section-with-bg" id="courses" style="padding-top: 0;">
+    <div class="container py-5">
+        <h3 class="text-center mb-4" style="color:var(--main-dark); font-weight:800;">أفضل الكورسات</h3>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-spell-check fa-2x"></i><h5>قواعد متقدمة</h5><p>تغطية شاملة لجميع القواعد</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة القواعد">تسجيل</a></div></div>
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-comments fa-2x"></i><h5>محادثات حقيقية</h5><p>تدريب على مواقف الحياة اليومية</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة المحادثات">تسجيل</a></div></div>
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-podcast fa-2x"></i><h5>استماع مكثف</h5><p>فهم اللهجات المختلفة بسهولة</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة الاستماع">تسجيل</a></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== قسم العد التنازلي المحسّن ========== -->
+<div class="container">
+    <div class="countdown-section">
+        <div class="countdown-title">
+            <i class="fas fa-graduation-cap"></i> 
+            دورة "الطلاقة في 30 يوم" قريباً
+            <i class="fas fa-star-of-life"></i>
+        </div>
+        <div class="countdown-box">
+            <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">أيام</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">ساعات</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">دقائق</div></div>
+            <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">ثواني</div></div>
+        </div>
+        <div class="countdown-note">
+            <i class="fas fa-gift"></i> اشترك الآن لتحصل على خصم 30% عند الإطلاق!
+        </div>
+    </div>
+</div>
+
+<footer class="footer-modern" id="contact">
+    <div class="container">
+        <div class="row gy-5">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-logo">
+                    <div class="logo-icon-small"><i class="fas fa-gem"></i></div>
+                    <h4>LingoAura</h4>
+                </div>
+                <p class="footer-desc">منصة تعليمية مبتكرة تساعدك على إتقان الإنجليزية بثقة.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="footer-links"><h6>اكتشف</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الرئيسية</a></li><li><a href="#features"><i class="fas fa-angle-left"></i> المميزات</a></li><li><a href="#courses"><i class="fas fa-angle-left"></i> الدورات</a></li></ul></div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <div class="footer-links"><h6>الدعم</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الأسئلة الشائعة</a></li><li><a href="#"><i class="fas fa-angle-left"></i> تواصل معنا</a></li><li><a href="/privacy"><i class="fas fa-angle-left"></i> سياسة الخصوصية</a></li></ul></div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-newsletter"><h6>اشترك في النشرة</h6><p class="small opacity-75">أحدث الدروس والعروض.</p><div class="newsletter-form"><input type="email" placeholder="بريدك" aria-label="البريد الإلكتروني"><button aria-label="اشتراك"><i class="fas fa-paper-plane"></i> اشتراك</button></div></div>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 LingoAura – جميع الحقوق محفوظة</span></div>
+    </div>
+</footer>
+
+<div class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة إلى الأعلى"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+    // جزيئات الخلفية
+    function createParticles() {
+        const container = document.getElementById('particlesBg');
+        if(!container) return;
+        const isMobile = window.innerWidth < 768;
+        const particleCount = isMobile ? 35 : 70;
+        const colors = ['#070D82', '#FFC107'];
+        for(let i=0; i<particleCount; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 18 + 6;
+            p.style.width = size+'px'; p.style.height = size+'px';
+            p.style.left = Math.random()*100+'%';
+            p.style.animationDuration = Math.random()*12+6+'s';
+            p.style.animationDelay = Math.random()*15+'s';
+            const col = colors[Math.floor(Math.random()*colors.length)];
+            p.style.background = col;
+            p.style.boxShadow = `0 0 6px ${col}`;
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    function createHeroParticles() {
+        const container = document.getElementById('heroParticles');
+        if(!container) return;
+        for(let i=0;i<25;i++) {
+            const p = document.createElement('div');
+            p.classList.add('hero-particle');
+            const size = Math.random()*8+3;
+            p.style.width = size+'px'; p.style.height = size+'px';
+            p.style.left = Math.random()*100+'%';
+            p.style.animationDuration = Math.random()*10+6+'s';
+            p.style.animationDelay = Math.random()*8+'s';
+            p.style.backgroundColor = `rgba(255,255,255,${Math.random()*0.5+0.3})`;
+            container.appendChild(p);
+        }
+    }
+    createHeroParticles();
+
+    // شريط التمرير
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = (scrollTop / docHeight) * 100;
+        progressBar.style.width = percent + '%';
+    });
+
+    // العد التنازلي
+    function startCountdown() {
+        const target = new Date();
+        target.setDate(target.getDate() + 10);
+        target.setHours(20,0,0,0);
+        function update() {
+            const now = new Date();
+            const diff = target - now;
+            if(diff<=0) {
+                document.getElementById('days').innerText='00';
+                document.getElementById('hours').innerText='00';
+                document.getElementById('minutes').innerText='00';
+                document.getElementById('seconds').innerText='00';
+                return;
+            }
+            const days = Math.floor(diff/(1000*60*60*24));
+            const hours = Math.floor((diff%86400000)/3600000);
+            const mins = Math.floor((diff%3600000)/60000);
+            const secs = Math.floor((diff%60000)/1000);
+            document.getElementById('days').innerText = days<10?'0'+days:days;
+            document.getElementById('hours').innerText = hours<10?'0'+hours:hours;
+            document.getElementById('minutes').innerText = mins<10?'0'+mins:mins;
+            document.getElementById('seconds').innerText = secs<10?'0'+secs:secs;
+        }
+        update();
+        setInterval(update,1000);
+    }
+    startCountdown();
+
+    // زر العودة للأعلى
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if(window.scrollY>500) scrollBtn.classList.add('show');
+        else scrollBtn.classList.remove('show');
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    // قائمة الموبايل
+    const toggler = document.getElementById('navToggler');
+    const navLinks = document.getElementById('navLinks');
+    if(toggler) {
+        toggler.addEventListener('click', () => navLinks.classList.toggle('show'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('show')));
+    }
+</script>
+</body>
+</html>
