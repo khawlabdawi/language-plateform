@@ -2,11 +2,153 @@
 
 @section('title', __('messages.add_new_lesson') . ' - ' . (LaravelLocalization::getCurrentLocale() == 'ar' ? $course->title_ar : $course->title_en))
 
+@section('styles')
+<style>
+    :root {
+        --main: #070D82;
+        --main-dark: #050a5c;
+        --light: #A6C5D7;
+        --yellow: #FFC107;
+        --bg-light: #F6F7FF;
+        --shadow-sm: 0 10px 20px rgba(0,0,0,0.05);
+        --shadow-hover: 0 20px 30px rgba(7,13,130,0.1);
+    }
+
+    /* البطاقة الرئيسية */
+    .create-card {
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(4px);
+        border-radius: 40px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(166,197,215,0.3);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .create-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+    .create-card .card-header {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        padding: 1.2rem 1.5rem;
+        border-bottom: none;
+    }
+    .create-card .card-header h4 {
+        font-weight: 800;
+        color: white;
+    }
+    .create-card .card-body {
+        padding: 2rem;
+    }
+
+    /* تنسيق الحقول والمدخلات */
+    .form-label {
+        font-weight: 600;
+        color: var(--main-dark);
+        margin-bottom: 0.5rem;
+    }
+    .form-control, .form-select {
+        border-radius: 60px;
+        border: 1px solid rgba(7,13,130,0.2);
+        padding: 0.6rem 1.2rem;
+        transition: all 0.2s;
+        background: rgba(255,255,255,0.9);
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: var(--main);
+        box-shadow: 0 0 0 3px rgba(7,13,130,0.1);
+        outline: none;
+    }
+    .form-check-input {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin-top: 0.2rem;
+        border-radius: 50%;
+        border: 1px solid rgba(7,13,130,0.3);
+        transition: all 0.2s;
+    }
+    .form-check-input:checked {
+        background-color: var(--main);
+        border-color: var(--main);
+    }
+
+    /* الأزرار */
+    .btn-secondary, .btn-primary {
+        border-radius: 40px;
+        padding: 8px 28px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .btn-secondary {
+        background: var(--light);
+        border-color: var(--light);
+        color: var(--main-dark);
+    }
+    .btn-secondary:hover {
+        background: var(--main);
+        border-color: var(--main);
+        color: white;
+        transform: translateY(-2px);
+    }
+    .btn-primary {
+        background: var(--main);
+        border-color: var(--main);
+        color: white;
+    }
+    .btn-primary:hover {
+        background: var(--main-dark);
+        transform: translateY(-2px);
+    }
+
+    /* بطاقة إعدادات الدرس المباشر */
+    .live-settings-card {
+        background: rgba(166,197,215,0.1);
+        border-radius: 28px;
+        border: 1px solid rgba(166,197,215,0.4);
+        margin-top: 1rem;
+        overflow: hidden;
+    }
+    .live-settings-card .card-header {
+        background: linear-gradient(135deg, #17a2b8, #6c757d);
+        padding: 0.8rem 1.2rem;
+        border-bottom: none;
+    }
+    .live-settings-card .card-header h5 {
+        font-weight: 700;
+        color: white;
+    }
+
+    /* ملاحظات صغيرة */
+    .text-muted {
+        font-size: 0.8rem;
+        color: #6c757d !important;
+    }
+    hr {
+        background: linear-gradient(90deg, transparent, var(--light), transparent);
+        height: 1px;
+        border: none;
+        margin: 1.5rem 0;
+    }
+    @media (max-width: 768px) {
+        .create-card .card-body {
+            padding: 1.2rem;
+        }
+        .btn-secondary, .btn-primary {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        .text-end {
+            text-align: center !important;
+        }
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="card">
-            <div class="card-header bg-success text-white">
+        <div class="create-card card">
+            <div class="card-header">
                 <h4 class="mb-0">
                     <i class="fas fa-plus-circle"></i> {{ __('messages.add_new_lesson') }}
                 </h4>
@@ -63,18 +205,18 @@
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <div class="form-check mt-4">
+                            <div class="form-check mt-4 pt-2">
                                 <input type="checkbox" name="is_free_lesson" id="is_free_lesson" class="form-check-input" value="1" {{ old('is_free_lesson') ? 'checked' : '' }}>
-                                <label for="is_free_lesson" class="form-check-label">
-                                    <i class="fas fa-gift text-success"></i> {{ __('messages.free_lesson_checkbox') }}
+                                <label for="is_free_lesson" class="form-check-label fw-semibold" style="color: var(--main-dark);">
+                                    <i class="fas fa-gift" style="color: var(--yellow);"></i> {{ __('messages.free_lesson_checkbox') }}
                                 </label>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- قسم الدرس المباشر -->
-                    <div class="card mb-3">
-                        <div class="card-header bg-info text-white">
+
+                    <!-- بطاقة إعدادات الدرس المباشر (محسنة بنفس الهوية) -->
+                    <div class="live-settings-card card mt-4">
+                        <div class="card-header">
                             <h5 class="mb-0">
                                 <i class="fas fa-video"></i> {{ __('messages.live_lesson_settings') }}
                             </h5>
@@ -82,15 +224,15 @@
                         <div class="card-body">
                             <div class="form-check mb-3">
                                 <input type="checkbox" name="is_live" id="is_live" class="form-check-input" value="1" {{ old('is_live') ? 'checked' : '' }}>
-                                <label for="is_live" class="form-check-label">
-                                    <i class="fas fa-broadcast-tower"></i> {{ __('messages.is_live_lesson') }}
+                                <label for="is_live" class="form-check-label fw-semibold">
+                                    <i class="fas fa-broadcast-tower" style="color: #17a2b8;"></i> {{ __('messages.is_live_lesson') }}
                                 </label>
                             </div>
                             
                             <div class="live-fields" style="display: {{ old('is_live') ? 'block' : 'none' }};">
                                 <div class="mb-3">
                                     <label for="live_platform" class="form-label">{{ __('messages.live_platform') }}</label>
-                                    <select name="live_platform" id="live_platform" class="form-control">
+                                    <select name="live_platform" id="live_platform" class="form-select">
                                         <option value="zoom">Zoom</option>
                                         <option value="google_meet">Google Meet</option>
                                         <option value="youtube_live">YouTube Live</option>
@@ -112,13 +254,14 @@
                                     
                                     <div class="col-md-6 mb-3">
                                         <label for="live_duration" class="form-label">{{ __('messages.live_duration') }}</label>
-                                        <input type="number" name="live_duration" id="live_duration" class="form-control" value="{{ old('live_duration', 60) }}" placeholder="دقيقة">
+                                        <input type="number" name="live_duration" id="live_duration" class="form-control" value="{{ old('live_duration', 60) }}" placeholder="{{ __('messages.minutes') }}">
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     
+                    <hr>
                     <div class="text-end">
                         <a href="{{ route('courses.lessons.index', $course->id) }}" class="btn btn-secondary">
                             <i class="fas fa-times"></i> {{ __('messages.cancel') }}
@@ -132,11 +275,16 @@
         </div>
     </div>
 </div>
+@endsection
 
+@section('scripts')
 <script>
+    // التحكم في ظهور/إخفاء حقول الدرس المباشر
     document.getElementById('is_live').addEventListener('change', function() {
         const liveFields = document.querySelector('.live-fields');
-        liveFields.style.display = this.checked ? 'block' : 'none';
+        if (liveFields) {
+            liveFields.style.display = this.checked ? 'block' : 'none';
+        }
     });
 </script>
 @endsection

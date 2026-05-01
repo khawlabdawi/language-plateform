@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>إتقان الإنجليزية | عد تنازلي جذاب بنفس ألوان الفوتر</title>
+<title>Know Vantage | منصة تعلم إنجليزية احترافية</title>
 
 <!-- Bootstrap 5 + Font Awesome + Google Fonts -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -27,7 +28,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Tajawal', sans-serif;
     background: var(--bg);
     color: #1e293b;
     overflow-x: hidden;
@@ -271,78 +272,47 @@ body {
 .logo-independent:hover img { filter: drop-shadow(0 0 22px rgba(7,13,130,0.9)) drop-shadow(0 0 12px var(--light)); }
 @media (max-width: 992px) { .logo-independent img { height: 90px; } }
 
-/* ========== الهيرو ========== */
-.hero {
+/* ========== سلايدر الصور (Carousel) ========== */
+.carousel-section {
+    margin-top: 80px; /* مسافة تحت النافبار الثابت */
     position: relative;
-    overflow: hidden;
-    padding: 160px 20px 130px;
-    text-align: center;
-    border-radius: 0 0 48px 48px;
-    z-index: 2;
+    z-index: 5;
 }
-.hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, var(--main), var(--light));
-    background-size: 200% 200%;
-    animation: gradientFlow 10s ease infinite alternate;
-    z-index: -1;
+.carousel-item img {
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(0.7);
 }
-@keyframes gradientFlow {
-    0% { background-position: 0% 50%; background: linear-gradient(135deg, var(--main), var(--light)); }
-    50% { background-position: 100% 50%; background: linear-gradient(135deg, var(--light), var(--main)); }
-    100% { background-position: 0% 50%; background: linear-gradient(135deg, var(--main), var(--light)); }
+.carousel-caption {
+    background: rgba(0,0,0,0.5);
+    border-radius: 20px;
+    padding: 20px;
+    bottom: 30%;
+    backdrop-filter: blur(4px);
 }
-.hero-particles {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-}
-.hero-particle {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: rgba(255,255,255,0.6);
-    border-radius: 50%;
-    opacity: 0;
-    animation: floatParticleHero 8s infinite linear;
-}
-@keyframes floatParticleHero {
-    0% { transform: translateY(20vh) scale(0.5); opacity: 0; }
-    20% { opacity: 0.6; }
-    80% { opacity: 0.6; }
-    100% { transform: translateY(-20vh) translateX(40px) scale(1.2); opacity: 0; }
-}
-.hero-content {
-    position: relative;
-    z-index: 2;
+.carousel-caption h5 {
+    font-size: 2.5rem;
+    font-weight: 800;
     color: white;
 }
-.hero h1 { font-weight: 800; font-size: 3.6rem; margin-bottom: 1rem; }
-.hero p { font-size: 1.3rem; opacity: 0.95; }
-.cta-btn {
-    background: white;
-    color: var(--main);
-    border-radius: 60px;
-    padding: 12px 34px;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-block;
-    margin-top: 25px;
-    transition: 0.2s;
-    position: relative;
-    overflow: hidden;
+.carousel-caption p {
+    font-size: 1.2rem;
+    font-weight: 500;
 }
-.cta-btn:hover { transform: scale(1.02); background: #f8f9fa; }
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+@media (max-width: 768px) {
+    .carousel-item img { height: 350px; }
+    .carousel-caption h5 { font-size: 1.4rem; }
+    .carousel-caption p { font-size: 0.9rem; }
+    .carousel-caption { bottom: 20%; }
+}
 
-/* ========== بطاقة الإحصائيات ========== */
+/* ========== باقي الأقسام ========== */
 .trust-card {
     background: white;
     border-radius: 60px;
@@ -353,6 +323,7 @@ body {
     box-shadow: 0 0 15px rgba(7,13,130,0.2), 0 0 0 1px rgba(166,197,215,0.3);
     animation: softPulse 3s infinite;
     z-index: 3;
+    position: relative;
 }
 @keyframes softPulse {
     0% { box-shadow: 0 0 8px rgba(7,13,130,0.2); }
@@ -398,7 +369,6 @@ body {
 }
 .section-with-bg .container { position: relative; z-index: 2; }
 
-/* ========== بطاقات الميزات والكورسات ========== */
 .feature-card, .course-card {
     background: rgba(255,255,255,0.95);
     border-radius: 28px;
@@ -441,11 +411,11 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* ========== قسم العد التنازلي (النسخة المحسّنة) ========== */
+/* قسم العد التنازلي المحسن */
 .countdown-section {
     background: linear-gradient(135deg, var(--main), var(--light));
     border-radius: 55px;
-    padding: 2rem 2rem 2rem 2rem;
+    padding: 2rem;
     margin: 40px auto;
     max-width: 900px;
     text-align: center;
@@ -453,14 +423,11 @@ body {
     transition: all 0.4s ease;
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(2px);
 }
-/* تأثير توهج عند التمرير */
 .countdown-section:hover {
     transform: translateY(-5px);
-    box-shadow: 0 30px 45px rgba(7,13,130,0.4), 0 0 0 2px rgba(255,255,255,0.2);
+    box-shadow: 0 30px 45px rgba(7,13,130,0.4);
 }
-/* إضافة شريط لامع متحرك في الخلفية */
 .countdown-section::before {
     content: '';
     position: absolute;
@@ -473,9 +440,7 @@ body {
     transition: opacity 0.6s;
     pointer-events: none;
 }
-.countdown-section:hover::before {
-    opacity: 1;
-}
+.countdown-section:hover::before { opacity: 1; }
 .countdown-title {
     font-size: 1.9rem;
     font-weight: 800;
@@ -486,10 +451,7 @@ body {
     justify-content: center;
     gap: 12px;
 }
-.countdown-title i {
-    font-size: 2.2rem;
-    animation: bounceIcon 2s infinite;
-}
+.countdown-title i { font-size: 2.2rem; animation: bounceIcon 2s infinite; }
 @keyframes bounceIcon {
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-5px);}
@@ -513,33 +475,25 @@ body {
 .countdown-item:hover {
     transform: scale(1.05);
     background: rgba(255,255,255,0.3);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 .countdown-number {
     font-size: 3rem;
     font-weight: 900;
     color: white;
     line-height: 1.1;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 .countdown-label {
     font-size: 0.9rem;
     opacity: 0.95;
     margin-top: 6px;
-    letter-spacing: 1px;
 }
 .countdown-note {
     margin-top: 1.2rem;
-    color: rgba(255,255,255,0.95);
-    font-size: 1rem;
     background: rgba(0,0,0,0.15);
     display: inline-block;
     padding: 6px 18px;
     border-radius: 40px;
     backdrop-filter: blur(4px);
-}
-.countdown-note i {
-    margin-left: 6px;
 }
 @media (max-width: 768px) {
     .countdown-section { padding: 1.5rem; max-width: 95%; }
@@ -549,7 +503,7 @@ body {
     .countdown-title { font-size: 1.3rem; }
 }
 
-/* ========== الفوتر ========== */
+/* الفوتر */
 .footer-modern {
     background: linear-gradient(135deg, var(--main), var(--light));
     color: white;
@@ -664,6 +618,44 @@ body {
     font-size: 0.8rem;
     color: rgba(255,255,255,0.9);
 }
+/* زر تغيير اللغة */
+.language-switcher {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+.lang-link {
+    text-decoration: none;
+    font-weight: 600;
+    color: #1e2a47;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 40px;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(7,13,130,0.2);
+}
+.lang-link:hover {
+    background: rgba(7,13,130,0.1);
+    color: var(--main-dark);
+}
+.lang-link.active {
+    background: var(--main);
+    color: white;
+    border-color: var(--main);
+}
+@media (max-width: 992px) {
+    .language-switcher {
+        margin: 0 0 0 10px;
+    }
+    .lang-link {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+}
 </style>
 </head>
 <body>
@@ -680,66 +672,112 @@ body {
         <a class="nav-brand" style="display: none;"></a>
         <button class="navbar-toggler-custom" id="navToggler" aria-label="فتح القائمة"><i class="fas fa-bars-staggered"></i></button>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="{{ route('welcome') }}"><i class="fas fa-home"></i> الرئيسية</a></li>
             <li><a href="#features"><i class="fas fa-star"></i> المميزات</a></li>
-            <li><a href="#courses"><i class="fas fa-book"></i> الدورات</a></li>
+            <li><a href="{{ route('courses.index') }}"><i class="fas fa-book"></i> الدورات</a></li>
             <li><a href="#contact"><i class="fas fa-headset"></i> الدعم</a></li>
         </ul>
         <div class="nav-actions">
-            <a href="#" class="btn-outline-glass" aria-label="تسجيل الدخول"><i class="fas fa-user"></i> دخول</a>
-            <a href="#" class="btn-glow" aria-label="إنشاء حساب جديد"><i class="fas fa-graduation-cap"></i> ابدأ مجاناً</a>
+            <a href="{{ route('login') }}" class="btn-outline-glass" aria-label="تسجيل الدخول"><i class="fas fa-user"></i> دخول</a>
+            <a href="{{ route('register') }}" class="btn-glow" aria-label="إنشاء حساب جديد"><i class="fas fa-graduation-cap"></i> ابدأ مجاناً</a>
         </div>
+         <div class="language-switcher">
+        @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+            <a rel="alternate" hreflang="{{ $localeCode }}" href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}" class="lang-link {{ (App::getLocale() == $localeCode) ? 'active' : '' }}">
+                @if($localeCode == 'ar')
+                    <i class="fas fa-language"></i> العربية
+                @else
+                    <i class="fas fa-globe"></i> English
+                @endif
+            </a>
+        @endforeach
+    </div>
     </div>
 </nav>
 
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-particles" id="heroParticles"></div>
-    <div class="container hero-content">
-        <h1> know vantage <h1>
-        <p>دروس تفاعلية، مسارات ذكية، ومجتمع داعم</p>
-        <a href="#" class="cta-btn" aria-label="اكتشف الدورات">استكشف الآن <i class="fas fa-arrow-left me-1"></i></a>
+<!-- ========== سلايدر الصور الجديد (بدلاً من القسم الأزرق) ========== -->
+<section class="carousel-section">
+    <div id="mainSlider" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1600&h=500&fit=crop" class="d-block w-100" alt="تعلم الإنجليزية">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>أتقن الإنجليزية بثقة</h5>
+                    <p>دروس تفاعلية تناسب جميع المستويات</p>
+                    <a href="{{ route('register') }}" class="btn btn-warning rounded-pill px-4 mt-2">ابدأ الآن</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&h=500&fit=crop" class="d-block w-100" alt="مدربين محترفين">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>مدربين خبراء</h5>
+                    <p>تعلّم على أيدي أفضل المعلمين</p>
+                    <a href="#" class="btn btn-warning rounded-pill px-4 mt-2">تعرف على المدربين</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&h=500&fit=crop" class="d-block w-100" alt="مجتمع تعليمي">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>مجتمع داعم</h5>
+                    <p>انضم إلى آلاف المتعلمين حول العالم</p>
+                    <a href="#" class="btn btn-warning rounded-pill px-4 mt-2">انضم الآن</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">السابق</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">التالي</span>
+        </button>
     </div>
 </section>
 
+<!-- باقي المحتوى كما هو (بدون قسم hero القديم) -->
 <div style="display: flex; justify-content: center; margin-top: -45px;">
     <div class="trust-card">
         <div class="trust-stats">
-            <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-text"><div class="stat-number">1200+</div><div class="stat-label">طلاب نشطين</div></div></div>
-            <div class="stat-item"><div class="stat-icon"><i class="fas fa-layer-group"></i></div><div class="stat-text"><div class="stat-number">50+</div><div class="stat-label">دورة متكاملة</div></div></div>
-            <div class="stat-item"><div class="stat-icon"><i class="fas fa-chart-simple"></i></div><div class="stat-text"><div class="stat-number">98+</div><div class="stat-label">معدل نجاح</div></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-text"><div class="stat-number">١,٢٠٠+</div><div class="stat-label">طلاب نشطين</div></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-layer-group"></i></div><div class="stat-text"><div class="stat-number">٥٠+</div><div class="stat-label">دورة متكاملة</div></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fas fa-chart-simple"></i></div><div class="stat-text"><div class="stat-number">٩٨%</div><div class="stat-label">معدل نجاح</div></div></div>
         </div>
     </div>
 </div>
 
 <div class="section-with-bg" id="features">
     <div class="container py-5">
-        <div class="text-center mb-4"><h2 style="color:var(--main-dark); font-weight:800;">لماذا تختارنا؟</h2></div>
+        <div class="text-center mb-4"><h2 style="color:var(--main-dark); font-weight:800;">لماذا نحن؟</h2></div>
         <div class="row g-4">
-            <div class="col-md-4"><div class="feature-card"><i class="fas fa-play-circle fa-3x" style="color:var(--main);"></i><h5 class="mt-3">فيديوهات تفاعلية</h5><p>دروس مشوقة مع تمارين فورية</p></div></div>
-            <div class="col-md-4"><div class="feature-card"><i class="fas fa-chart-line fa-3x" style="color:var(--main);"></i><h5 class="mt-3">تحليل أداء فوري</h5><p>تقارير دقيقة لتقدمك</p></div></div>
-            <div class="col-md-4"><div class="feature-card"><i class="fas fa-certificate fa-3x" style="color:var(--main);"></i><h5 class="mt-3">شهادات معترف بها</h5><p>أضفها إلى سيرتك الذاتية</p></div></div>
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-play-circle fa-3x" style="color:var(--main);"></i><h5 class="mt-3">فيديوهات تفاعلية</h5><p>دروس ممتعة مع تمارين فورية</p></div></div>
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-chart-line fa-3x" style="color:var(--main);"></i><h5 class="mt-3">تتبع التقدم</h5><p>تقارير مفصلة لتقييم تحسّنك</p></div></div>
+            <div class="col-md-4"><div class="feature-card"><i class="fas fa-certificate fa-3x" style="color:var(--main);"></i><h5 class="mt-3">شهادات معتمدة</h5><p>أضفها إلى سيرتك المهنية</p></div></div>
         </div>
     </div>
 </div>
 
 <div class="section-with-bg" id="courses" style="padding-top: 0;">
     <div class="container py-5">
-        <h3 class="text-center mb-4" style="color:var(--main-dark); font-weight:800;">أفضل الكورسات</h3>
+        <h3 class="text-center mb-4" style="color:var(--main-dark); font-weight:800;">أفضل الدورات</h3>
         <div class="row g-4">
-            <div class="col-md-4"><div class="course-card"><i class="fas fa-spell-check fa-2x"></i><h5>قواعد متقدمة</h5><p>تغطية شاملة لجميع القواعد</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة القواعد">تسجيل</a></div></div>
-            <div class="col-md-4"><div class="course-card"><i class="fas fa-comments fa-2x"></i><h5>محادثات حقيقية</h5><p>تدريب على مواقف الحياة اليومية</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة المحادثات">تسجيل</a></div></div>
-            <div class="col-md-4"><div class="course-card"><i class="fas fa-podcast fa-2x"></i><h5>استماع مكثف</h5><p>فهم اللهجات المختلفة بسهولة</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);" aria-label="تسجيل في دورة الاستماع">تسجيل</a></div></div>
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-spell-check fa-2x"></i><h5>قواعد متقدمة</h5><p>تغطية كاملة لكل قواعد اللغة</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);">سجل الآن</a></div></div>
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-comments fa-2x"></i><h5>محادثات حقيقية</h5><p>تدريب على مواقف الحياة اليومية</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);">سجل الآن</a></div></div>
+            <div class="col-md-4"><div class="course-card"><i class="fas fa-podcast fa-2x"></i><h5>استماع مكثف</h5><p>افهم اللهجات المختلفة بسهولة</p><a href="#" class="btn btn-sm rounded-pill mt-2" style="background:var(--light); color:var(--main-dark);">سجل الآن</a></div></div>
         </div>
     </div>
 </div>
 
-<!-- ========== قسم العد التنازلي المحسّن ========== -->
 <div class="container">
     <div class="countdown-section">
         <div class="countdown-title">
             <i class="fas fa-graduation-cap"></i> 
-            دورة "الطلاقة في 30 يوم" قريباً
+            دورة "الطلاقة في 30 يوماً" قريباً
             <i class="fas fa-star-of-life"></i>
         </div>
         <div class="countdown-box">
@@ -749,7 +787,7 @@ body {
             <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">ثواني</div></div>
         </div>
         <div class="countdown-note">
-            <i class="fas fa-gift"></i> اشترك الآن لتحصل على خصم 30% عند الإطلاق!
+            <i class="fas fa-gift"></i> اشترك الآن واحصل على خصم 30% عند الإطلاق!
         </div>
     </div>
 </div>
@@ -760,33 +798,34 @@ body {
             <div class="col-lg-4 col-md-6">
                 <div class="footer-logo">
                     <div class="logo-icon-small"><i class="fas fa-gem"></i></div>
-                    <h4>LingoAura</h4>
+                    <h4>Know Vantage</h4>
                 </div>
-                <p class="footer-desc">منصة تعليمية مبتكرة تساعدك على إتقان الإنجليزية بثقة.</p>
+                <p class="footer-desc">منصة تعليمية مبتكرة لمساعدتك على إتقان الإنجليزية بثقة.</p>
                 <div class="social-icons">
-                    <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
             <div class="col-lg-2 col-md-6">
-                <div class="footer-links"><h6>اكتشف</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الرئيسية</a></li><li><a href="#features"><i class="fas fa-angle-left"></i> المميزات</a></li><li><a href="#courses"><i class="fas fa-angle-left"></i> الدورات</a></li></ul></div>
+                <div class="footer-links"><h6>استكشف</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الرئيسية</a></li><li><a href="#features"><i class="fas fa-angle-left"></i> المميزات</a></li><li><a href="#courses"><i class="fas fa-angle-left"></i> الدورات</a></li></ul></div>
             </div>
             <div class="col-lg-2 col-md-6">
-                <div class="footer-links"><h6>الدعم</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الأسئلة الشائعة</a></li><li><a href="#"><i class="fas fa-angle-left"></i> تواصل معنا</a></li><li><a href="/privacy"><i class="fas fa-angle-left"></i> سياسة الخصوصية</a></li></ul></div>
+                <div class="footer-links"><h6>الدعم</h6><ul><li><a href="#"><i class="fas fa-angle-left"></i> الأسئلة الشائعة</a></li><li><a href="#"><i class="fas fa-angle-left"></i> اتصل بنا</a></li><li><a href="{{ route('privacy') }}"><i class="fas fa-angle-left"></i> سياسة الخصوصية</a></li></ul></div>
             </div>
             <div class="col-lg-4 col-md-6">
-                <div class="footer-newsletter"><h6>اشترك في النشرة</h6><p class="small opacity-75">أحدث الدروس والعروض.</p><div class="newsletter-form"><input type="email" placeholder="بريدك" aria-label="البريد الإلكتروني"><button aria-label="اشتراك"><i class="fas fa-paper-plane"></i> اشتراك</button></div></div>
+                <div class="footer-newsletter"><h6>النشرة البريدية</h6><p class="small opacity-75">آخر الدروس والعروض.</p><div class="newsletter-form"><input type="email" placeholder="بريدك الإلكتروني" aria-label="Email address"><button aria-label="اشترك"><i class="fas fa-paper-plane"></i> اشترك</button></div></div>
             </div>
         </div>
-        <div class="footer-bottom"><span>© 2026 LingoAura – جميع الحقوق محفوظة</span></div>
+        <div class="footer-bottom"><span>© 2026 Know Vantage – جميع الحقوق محفوظة</span></div>
     </div>
 </footer>
 
-<div class="scroll-top-btn" id="scrollTopBtn" aria-label="العودة إلى الأعلى"><i class="fas fa-chevron-up"></i></div>
+<div class="scroll-top-btn" id="scrollTopBtn" aria-label="للأعلى"><i class="fas fa-chevron-up"></i></div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     // جزيئات الخلفية
     function createParticles() {
@@ -810,23 +849,6 @@ body {
         }
     }
     createParticles();
-
-    function createHeroParticles() {
-        const container = document.getElementById('heroParticles');
-        if(!container) return;
-        for(let i=0;i<25;i++) {
-            const p = document.createElement('div');
-            p.classList.add('hero-particle');
-            const size = Math.random()*8+3;
-            p.style.width = size+'px'; p.style.height = size+'px';
-            p.style.left = Math.random()*100+'%';
-            p.style.animationDuration = Math.random()*10+6+'s';
-            p.style.animationDelay = Math.random()*8+'s';
-            p.style.backgroundColor = `rgba(255,255,255,${Math.random()*0.5+0.3})`;
-            container.appendChild(p);
-        }
-    }
-    createHeroParticles();
 
     // شريط التمرير
     const progressBar = document.getElementById('progressBar');
